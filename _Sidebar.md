@@ -5,6 +5,7 @@
 - [Environment Variables](Environment-Variables)
 - [Architecture](Architecture)
 - [Deployment](Deployment)
+ - [Changelog](Changelog)
 
 ---
 
