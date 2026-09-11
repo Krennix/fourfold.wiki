@@ -7,7 +7,7 @@ diff between any two versions, see the
 - Fix FourFold not picking up new deploys in an already-open browser tab —
   the app now proactively re-checks for a new service worker instead of
   waiting for a full close-and-reopen —
-  [#34](https://github.com/Krennix/fourfold/pull/34)
+  [#34]
 
 ## v1.2 — Minor Update
 
