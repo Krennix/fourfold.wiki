@@ -2,7 +2,13 @@ A human-readable history of FourFold releases. For the full commit-by-commit
 diff between any two versions, see the
 [Releases page](https://github.com/Krennix/fourfold/releases) on GitHub.
 
-## v1.4 — Friends Linking & PIN Sign-In *(current)*
+## v1.4.1 — Bug Fix *(current)*
+
+- Add a Delete button to the countdown edit dialog — deleting previously
+  required discovering the right-click context menu —
+  [#50](https://github.com/Krennix/fourfold/pull/50)
+
+## v1.4 — Friends Linking & PIN Sign-In
 
 - Let friends link arbitrary countdowns (not just birthdays) and calendar
   events, via a unified search in the friend detail dialog — plain text
