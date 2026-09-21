@@ -9,6 +9,7 @@ All of these live in `.env` (copy from `.env.example`). See
 | `GOOGLE_CLIENT_ID` | Yes | Same OAuth client's ID, used server-side for the Calendar OAuth exchange. |
 | `GOOGLE_CLIENT_SECRET` | Yes | Same OAuth client's secret — used to exchange/refresh Google Calendar tokens server-side (`api/google.ts`, `api/_lib/googleOAuth.ts`). Required for Calendar sync; not needed for sign-in alone. |
 | `ALLOWED_EMAILS` | Yes | Comma-separated list of Google account emails allowed to sign in. Nobody can sign in until this is set. |
+| `LOGIN_PIN` | Optional | Shared passcode enabling the email+PIN fallback sign-in (`api/pinSession.ts`) — lets an allowed email sign in without the Google popup. Unset = that fallback is disabled and Google is the only sign-in method. |
 | `SESSION_SECRET` | Yes | Random secret used to sign app session tokens (HMAC). Generate with: `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
 | `KV_REST_API_URL` | Yes | Upstash Redis REST URL. Set automatically when you connect the Upstash Redis integration to your Vercel project (Storage → Create Database). |
 | `KV_REST_API_TOKEN` | Yes | Upstash Redis REST token. Set alongside `KV_REST_API_URL`. |

@@ -2,7 +2,24 @@ A human-readable history of FourFold releases. For the full commit-by-commit
 diff between any two versions, see the
 [Releases page](https://github.com/Krennix/fourfold/releases) on GitHub.
 
-## v1.3 — Friends & LMS Sync *(current)*
+## v1.4 — Friends Linking & PIN Sign-In *(current)*
+
+- Let friends link arbitrary countdowns (not just birthdays) and calendar
+  events, via a unified search in the friend detail dialog — plain text
+  searches both, `:cd` scopes it to countdowns, `:evnt` to events. A
+  countdown linked to a friend now shows a small badge wherever it's
+  displayed —
+  [#44](https://github.com/Krennix/fourfold/pull/44),
+  [#46](https://github.com/Krennix/fourfold/pull/46)
+- Add an optional email+PIN fallback sign-in alongside Google, gated by the
+  same `ALLOWED_EMAILS` allowlist plus a new shared `LOGIN_PIN` secret —
+  [#44](https://github.com/Krennix/fourfold/pull/44)
+- Redesign the friend detail dialog into grouped, icon-led cards —
+  [#43](https://github.com/Krennix/fourfold/pull/43)
+- Polish the Friends add/edit dialog and add phone number formatting —
+  [#42](https://github.com/Krennix/fourfold/pull/42)
+
+## v1.3 — Friends & LMS Sync
 
 - Add a Friends section: track friends with notes, birthdays (synced to a
   linked Countdowns entry), addresses (with free address autocomplete),

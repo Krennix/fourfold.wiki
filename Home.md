@@ -28,7 +28,7 @@ run the app locally, start with **[Setup](Setup)**.
 | Eisenhower Matrix | Prioritize tasks by urgency/importance; link to calendar events or times |
 | Habit Tracker | Daily checklists, streaks, yearly grids, and a Countdowns section for birthdays/anniversaries/deadlines |
 | Calendar | Two-way Google Calendar sync, ICS backup feeds, event colors, and an hourly Day view |
-| Friends | Track friends with notes, birthdays (synced to Countdowns), addresses, phone numbers, linked calendar events, and custom fields |
+| Friends | Track friends with notes, birthdays (synced to Countdowns), addresses, phone numbers, and custom fields. Also link arbitrary calendar events and countdowns via a unified search (`:cd`/`:evnt` to scope it) |
 | Pomodoro | Timer with Spotify playback control |
 | School | Homework tracking merged with Schoology, Canvas, and Google Classroom, plus an optional school bell-schedule integration |
 | Agent | An Anthropic-powered assistant that can auto-schedule tasks/habits into free calendar time |

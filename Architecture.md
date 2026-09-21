@@ -47,6 +47,14 @@
 4. The client stores it in `localStorage` and sends it as
    `Authorization: Bearer <token>` on every `api/` call.
 
+There's an optional fallback path for devices where the Google popup isn't
+convenient: `api/pinSession.ts` checks an email against `ALLOWED_EMAILS` and
+a shared passcode against `LOGIN_PIN` (constant-time compare), then mints a
+session the same way. It stores the literal email the user typed (not the
+alias-normalized form used for the allowlist check) so a session started
+this way lands on the same per-user data key as one from Google. Unset
+`LOGIN_PIN` and the fallback is disabled — Google stays the only way in.
+
 This is a single-tenant, allowlist-gated model — there's no self-serve
 signup. It's meant for one person (or a small trusted group) running their
 own deployment, not a multi-tenant SaaS.
@@ -76,6 +84,8 @@ by an `?action=` query param:
   internal path.
 - `api/spotify.ts` — same pattern for Spotify OAuth + account info.
 - `api/session.ts` — Google ID token verification + session issuance.
+- `api/pinSession.ts` — the email+PIN fallback sign-in (see Auth model
+  above).
 - `api/data.ts` — a small generic key/value store over Redis, namespaced by
   `ns` (`school`, `habits`, `matrix`, `countdowns`, `friends`, `agentChat`,
   `dailyPlan`, `watchdogDismissed`), keyed per signed-in user. This is what
