@@ -13,14 +13,20 @@
 ## Frontend structure
 
 - `src/pages/` — one component per route (`Home`, `Matrix`, `Habits`,
-  `Calendar`, `Pomodoro`, `Agent`, `School`, `Settings`). Routing is defined
-  in `src/App.tsx`.
+  `Calendar`, `Friends`, `Pomodoro`, `Agent`, `School`, `Settings`). Routing
+  is defined in `src/App.tsx`.
 - `src/state/` — React Context providers, one per feature area
-  (`SchoolContext`, `HabitsContext`, `MatrixContext`, `CalendarContext`,
-  `CountdownsContext`, `PomodoroContext`, `AgentContext`,
-  `GoogleAuthContext`, `GoogleIcsContext`, `SpotifyAuthContext`,
-  `SchoologyContext`, `AuthContext`, `ThemeContext`). `App.tsx` nests all of
-  these providers around the router.
+  (`SchoolContext`, `SchoologyContext`, `CanvasContext`, `ClassroomContext`,
+  `HabitsContext`, `MatrixContext`, `CalendarContext`, `CountdownsContext`,
+  `FriendsContext`, `PomodoroContext`, `AgentContext`,
+  `NotificationsContext`, `GoogleAuthContext`, `GoogleIcsContext`,
+  `SpotifyAuthContext`, `AuthContext`, `ThemeContext`,
+  `NavVisibilityContext`). `App.tsx` nests all of these providers around
+  the router. `FriendsContext` sits inside `CountdownsProvider` since it
+  calls into it directly to keep a friend's birthday synced with a
+  Countdowns entry. `ThemeContext` and `NavVisibilityContext` are local
+  device preferences (`localStorage`) — everything else syncs through
+  `remoteStore.ts`/`api/data.ts`.
 - `src/components/` — shared UI (`Sidebar`, dialogs, widgets, the login
   gate, context menu, mention field, etc.).
 - `src/lib/` — non-React logic: `remoteStore.ts` (persistence helper backed
@@ -71,18 +77,26 @@ by an `?action=` query param:
 - `api/spotify.ts` — same pattern for Spotify OAuth + account info.
 - `api/session.ts` — Google ID token verification + session issuance.
 - `api/data.ts` — a small generic key/value store over Redis, namespaced by
-  `ns` (`school`, `habits`, `matrix`, `countdowns`, `agentChat`,
+  `ns` (`school`, `habits`, `matrix`, `countdowns`, `friends`, `agentChat`,
   `dailyPlan`, `watchdogDismissed`), keyed per signed-in user. This is what
-  most of the app's persistence goes through (via `src/lib/remoteStore.ts`).
+  most of the app's persistence goes through (via `src/lib/remoteStore.ts`
+  and its `RemoteNamespace` union) — adding a new synced feature means
+  adding its namespace here, to `RemoteNamespace`, and to
+  `EXPORTABLE_NAMESPACES` in `src/lib/exportImport.ts` so it round-trips
+  through export/import too.
 - `api/agent.ts` — the Anthropic-powered scheduling agent: takes the
   current schedule/tasks/habits as context and lets the model call tools to
   read/propose changes.
-- `api/schoology.ts` — fetches and parses a Schoology ICS feed URL (per
-  user, stored in Redis) into assignment entries, merged with manually
-  entered homework in `src/lib/homeworkMerge.ts`.
+- `api/lms.ts` — fetches and merges assignments from Schoology (ICS feed
+  and/or its personal API for points/full descriptions), Canvas (personal
+  access token), and Google Classroom (reuses the Google OAuth client with
+  the `classroom.coursework.me.readonly` scope), keyed by `?action=`. Merged
+  with manually entered homework in `src/lib/homeworkMerge.ts`.
 - `api/_lib/` — shared helpers: `googleOAuth.ts`, `googleTokens.ts`,
   `spotifyOAuth.ts`, `spotifyTokens.ts`, `session.ts`, `ics.ts`,
-  `scheduling.ts`.
+  `scheduling.ts`, `canvasApi.ts`, `classroomApi.ts`, `schoologyApi.ts`,
+  `lmsShared.ts`, `apiTokens.ts` (personal API tokens for reading merged
+  homework outside the app), `oauth1.ts` (Schoology's OAuth1 personal API).
 
 ## Storage
 

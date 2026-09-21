@@ -2,7 +2,25 @@ A human-readable history of FourFold releases. For the full commit-by-commit
 diff between any two versions, see the
 [Releases page](https://github.com/Krennix/fourfold/releases) on GitHub.
 
-## v1.2.1 — Bug Fix *(current)*
+## v1.3 — Friends & LMS Sync *(current)*
+
+- Add a Friends section: track friends with notes, birthdays (synced to a
+  linked Countdowns entry), addresses (with free address autocomplete),
+  phone numbers, linked calendar events, and custom fields — both reusable
+  global field types and one-off per-friend fields. A new Settings tab also
+  lets you show/hide any sidebar tab per device —
+  [#40](https://github.com/Krennix/fourfold/pull/40)
+- Add Canvas and Google Classroom assignment sync, and upgrade Schoology to
+  its full personal API (plus disconnect buttons for Canvas/Schoology) —
+  [#36](https://github.com/Krennix/fourfold/pull/36)
+- Add a personal API token for reading merged homework outside the app —
+  [#37](https://github.com/Krennix/fourfold/pull/37)
+- Use a real gear icon for Settings —
+  [#35](https://github.com/Krennix/fourfold/pull/35)
+- Fix dark-mode all-day event color to true slate blue —
+  [#38](https://github.com/Krennix/fourfold/pull/38)
+
+## v1.2.1 — Bug Fix
 
 - Fix FourFold not picking up new deploys in an already-open browser tab —
   the app now proactively re-checks for a new service worker instead of

@@ -15,6 +15,8 @@ All of these live in `.env` (copy from `.env.example`). See
 | `ANTHROPIC_API_KEY` | Yes, for the agent | Powers the AI scheduling agent (`api/agent.ts`). The rest of the app works without it. |
 | `SPOTIFY_CLIENT_ID` | Optional | Spotify app client ID (`api/spotify.ts`) — used for now-playing/playback control and the in-tab player on the Pomodoro page. |
 | `SPOTIFY_CLIENT_SECRET` | Optional | Spotify app client secret, paired with `SPOTIFY_CLIENT_ID`. |
+| `SCHOOLOGY_CONSUMER_KEY` | Optional | App-level Schoology API consumer key (`api/_lib/schoologyApi.ts`) — only needed if you want points-possible/full descriptions from Schoology instead of just the ICS feed's due dates. Create one at [app.schoology.com/api](https://app.schoology.com/api); each user then pastes their own personal API key/secret in Settings → School. Canvas and Google Classroom don't need server-level app credentials — Canvas uses a per-user personal access token, and Classroom reuses the Google OAuth client above. |
+| `SCHOOLOGY_CONSUMER_SECRET` | Optional | Paired with `SCHOOLOGY_CONSUMER_KEY`. |
 
 ## Notes
 

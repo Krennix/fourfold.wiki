@@ -18,6 +18,7 @@ run the app locally, start with **[Setup](Setup)**.
 - **[Architecture](Architecture)** — how the pieces fit together: pages,
   state contexts, the `api/` functions, auth, and storage.
 - **[Deployment](Deployment)** — deploying to Vercel.
+- **[Changelog](Changelog)** — a human-readable release history.
 
 ## Features at a glance
 
@@ -25,11 +26,15 @@ run the app locally, start with **[Setup](Setup)**.
 | --- | --- |
 | Home | Dashboard combining widgets from every module |
 | Eisenhower Matrix | Prioritize tasks by urgency/importance; link to calendar events or times |
-| Habit Tracker | Daily checklists, streaks, yearly grids |
-| Calendar | Two-way Google Calendar sync, plus a read-only ICS fallback |
-| Pomodoro | Timer with ambient sound and optional Spotify playback control |
-| School | Homework tracking merged with a Schoology ICS feed and an optional school bell-schedule integration |
+| Habit Tracker | Daily checklists, streaks, yearly grids, and a Countdowns section for birthdays/anniversaries/deadlines |
+| Calendar | Two-way Google Calendar sync, ICS backup feeds, event colors, and an hourly Day view |
+| Friends | Track friends with notes, birthdays (synced to Countdowns), addresses, phone numbers, linked calendar events, and custom fields |
+| Pomodoro | Timer with Spotify playback control |
+| School | Homework tracking merged with Schoology, Canvas, and Google Classroom, plus an optional school bell-schedule integration |
 | Agent | An Anthropic-powered assistant that can auto-schedule tasks/habits into free calendar time |
+| Settings | Theme, data export/import, connected accounts, and per-device sidebar tab visibility |
+
+FourFold is also installable as a PWA (offline app shell).
 
 ## Contributing
 
